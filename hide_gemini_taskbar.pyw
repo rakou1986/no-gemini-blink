@@ -1,8 +1,12 @@
 """Desktop Gemini taskbar button hider for Windows.
 
-Removes only the taskbar button for the desktop Google Gemini application
-using COM ITaskbarList::DeleteTab while keeping the window visible on screen
-and in Alt+Tab, and stops taskbar flashing via FlashWindowEx(FLASHW_STOP).
+Removes the taskbar button for the desktop Google Gemini application using
+COM ITaskbarList::DeleteTab and stops taskbar flashing via
+FlashWindowEx(FLASHW_STOP).
+
+Note: On Windows 10/11, ITaskbarList::DeleteTab removes the window from both
+the taskbar and Alt+Tab. The window itself remains visible on screen and can
+still be operated by clicking it directly or via its pinned taskbar icon.
 
 Usage:
     pythonw hide_gemini_taskbar.pyw
